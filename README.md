@@ -10,6 +10,14 @@ Welcome to the structured guide for Azure Administrator concepts. This repositor
 4. [Networking](./04-networking/README.md) - VNet, NSG, DNS, and Load Balancing.
 5. [Monitoring and Backup](./05-monitoring-and-backup/README.md) - Azure Monitor, Backup, and Recovery.
 
+## ⌨️ AZ-104 Cmdlet Reference
+A comprehensive collection of PowerShell and Azure CLI commands for common situations.
+- [Identity & Governance Cmdlets](./cmdlets/01-identities-governance.md)
+- [Storage Cmdlets](./cmdlets/02-storage.md)
+- [Compute Cmdlets](./cmdlets/03-compute.md)
+- [Networking Cmdlets](./cmdlets/04-networking.md)
+- [Monitoring & Backup Cmdlets](./cmdlets/05-monitoring-backup.md)
+
 ## 🛠 How to Use This Guide
 Each module contains:
 - **Core Concepts**: Detailed explanations of the technology.

@@ -35,6 +35,39 @@ Connect two VNets together. Traffic stays on the private Microsoft backbone netw
 
 ---
 
+## 🧱 Architectural & Strategic Concepts
+
+### 1. Hub-and-Spoke Topology
+This is the standard enterprise architecture in Azure.
+- **Hub**: A central VNet that hosts shared infrastructure like Azure Firewall, VPN Gateway, ExpressRoute, or central Domain Controllers.
+- **Spokes**: Independent VNets that host your workloads. They peer with the Hub.
+- **Benefit**: Centralized security and cost management. You only pay for one Firewall/Gateway in the Hub.
+
+### 2. Service Tags & ASGs
+- **Service Tags**: Instead of managing thousands of IP addresses for Azure services (like `Storage` or `SQL`), you use a Service Tag in your NSG. Azure automatically updates the IP ranges for you.
+- **Application Security Groups (ASG)**: Allows you to group VMs (e.g., "WebPool", "DBPool") and apply NSG rules based on those groups rather than IPs.
+
+### 3. Hybrid Connectivity: VPN vs. ExpressRoute
+| Feature | Site-to-Site VPN | ExpressRoute |
+| :--- | :--- | :--- |
+| **Connection** | Public Internet (Encrypted) | Private Dedicated Fiber |
+| **Speed** | Up to 10 Gbps (vNG SKU dependent) | Up to 100 Gbps |
+| **Reliability** | Variable (Internet) | High (SLA backed) |
+| **Best For** | Small offices, prototyping | Large scale data moves, strict compliance |
+
+### 4. Advanced Traffic Management
+- **Forced Tunneling**: A UDR that routes all internet-bound traffic (0.0.0.0/0) back to an on-premises appliance or a central firewall for inspection.
+- **Custom DNS**: If you have on-premises Active Directory, you must change the VNet DNS settings from `Azure Provided` to `Custom` and point it to your Domain Controllers.
+
+### 5. Troubleshooting with Network Watcher
+Crucial tools for the AZ-104 exam:
+1. **IP Flow Verify**: Tests if a specific packet (Source/Dest IP/Port) is allowed or denied by an NSG.
+2. **Next Hop**: Tells you exactly which route a packet is taking (VNet, Internet, or Virtual Appliance).
+3. **NSG Diagnostic**: Helps you understand why a rule is (or isn't) working.
+5. **Packet Capture**: Allows you to record packets coming in and out of a VM for deep analysis in tools like Wireshark. Useful for intermittent connectivity issues.
+
+---
+
 ## 🧭 Plan Decisions: Load Balancing Options
 
 Selecting a Load Balancer depends on the "Layer" and "Region" of your traffic.
